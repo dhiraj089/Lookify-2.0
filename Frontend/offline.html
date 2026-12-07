@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Lookify">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-180x180.png">
+    <title>Offline | Lookify — AI Fashion Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            min-height: 100%;
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+        }
+        .offline-card {
+            width: 100%;
+            max-width: 480px;
+            background: #0d0d0d;
+            border: 1px solid #262626;
+            border-radius: 16px;
+            padding: 36px 26px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+        .offline-logo {
+            width: 190px;
+            max-width: 72%;
+            height: auto;
+            display: block;
+            margin: 0 auto 22px;
+        }
+        .offline-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: #ff7b5d;
+            background: rgba(232, 74, 39, 0.14);
+            border: 1px solid rgba(232, 74, 39, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #bdbdbd;
+            margin-bottom: 16px;
+        }
+        .note {
+            font-size: 12px;
+            color: #888888;
+            background: #141414;
+            border: 1px solid #222222;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 24px;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-primary {
+            width: 100%;
+            min-height: 46px;
+            padding: 13px 20px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #E84A27;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 20px;
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-secondary:hover {
+            border-color: #ffffff;
+        }
+        .lkf-dev-credit {
+            margin-top: 22px;
+            margin-bottom: 0;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            color: #a3a3a3;
+        }
+        .lkf-dev-link {
+            color: #e5e5e5;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+            padding-bottom: 1px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .lkf-dev-link:hover,
+        .lkf-dev-link:focus-visible {
+            color: #E84A27;
+            border-bottom-color: #E84A27;
+        }
+    </style>
+</head>
+<body>
+    <main class="offline-card">
+        <img class="offline-logo" src="/assets/icons/lookify-logo-original.png" alt="LOOKIFY">
+        <span class="offline-pill">Connection Unavailable</span>
+        <h1>You Are Offline</h1>
+        <p>Lookify could not reach the server. Please check your Wi-Fi or mobile data connection and try again.</p>
+        <div class="note">
+            An active connection is required for product search, shopping cart sync, checkout, AI Visual Search, Virtual Try-On, and AI Fashion Stylist.
+        </div>
+        <div class="actions">
+            <button type="button" class="btn-primary" onclick="window.location.reload()">Retry Connection</button>
+            <a class="btn-secondary" href="/index.html">Go to Homepage</a>
+        </div>
+        <p class="lkf-dev-credit">Developed by <a href="https://dhirajjadhavportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="lkf-dev-link">Dhiraj Jadhav</a></p>
+    </main>
+</body>
+</html>

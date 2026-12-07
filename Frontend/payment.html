@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Checkout | Lookify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 15px 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-main {
+            font-size: 40px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+        }
+
+        .logo-main::after {
+            content: '';
+            position: absolute;
+            top: 55%;
+            left: -5%;
+            width: 110%;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #E84A27 0, #E84A27 12px, transparent 12px, transparent 24px);
+            transform: translateY(-50%) rotate(-3deg);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .logo-main::before {
+            content: '';
+            position: absolute;
+            right: 1px;
+            top: 55%;
+            width: 3px;
+            height: 25px;
+            background: #E84A27;
+            transform: rotate(15deg);
+            z-index: 3;
+        }
+
+        .nav-left {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            opacity: 0.85;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-icon-link {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .nav-icon-link:hover {
+            opacity: 0.7;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -7px;
+            right: -9px;
+            background: #E84A27;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+        }
+
+        .spacer {
+            height: 92px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 18px auto 60px;
+            padding: 0 22px;
+        }
+
+        .checkout-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 16px;
+            margin-bottom: 26px;
+        }
+
+        .checkout-top h1 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .mode-pill {
+            background: rgba(232, 74, 39, 0.14);
+            border: 1px solid rgba(232, 74, 39, 0.45);
+            color: #ff7b5d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* 4-STEP BAR */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 10px;
+            color: #777;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .step.active {
+            border-color: #fff;
+            color: #fff;
+            background: #151515;
+        }
+
+        .step.done {
+            border-color: rgba(74, 222, 128, 0.5);
+            color: #4ade80;
+        }
+
+        .step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .checkout-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .checkout-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .section-box {
+            background: #0d0d0d;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            margin-bottom: 20px;
+        }
+
+        .section-box h2 {
+            margin-bottom: 18px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #eee;
+            border-bottom: 1px solid #222;
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .alert-box {
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .alert-error {
+            display: block;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #ff8a8a;
+        }
+
+        .alert-success {
+            display: block;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            color: #4ade80;
+        }
+
+        .alert-info {
+            display: block;
+            background: rgba(232, 74, 39, 0.1);
+            border: 1px solid rgba(232, 74, 39, 0.4);
+            color: #ffb09c;
+        }
+
+        /* ADDRESS CARDS */
+        .address-list {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            margin-bottom: 16px;
+        }
+
+        .address-card {
+            background: #121212;
+            padding: 16px;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .address-card:hover {
+            border-color: #666;
+        }
+
+        .address-card.selected {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.05);
+        }
+
+        .addr-badges {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag-pill {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            background: #222;
+            color: #ddd;
+        }
+
+        .tag-default {
+            background: rgba(74, 222, 128, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.4);
+        }
+
+        .addr-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .addr-text {
+            font-size: 12px;
+            color: #bbb;
+            line-height: 1.55;
+            margin-bottom: 10px;
+        }
+
+        .addr-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+
+        .link-action {
+            background: none;
+            border: none;
+            color: #bbb;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: underline;
+            padding: 0;
+        }
+
+        .link-action:hover {
+            color: #E84A27;
+        }
+
+        /* FORM */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .form-group input:focus {
+            border-color: #fff;
+            outline: none;
+        }
+
+        .type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 10px;
+            background: #141414;
+            border: 1px solid #333;
+            color: #aaa;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .type-btn.selected {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            width: 100%;
+            padding: 14px 18px;
+            background: #fff;
+            color: #000;
+            border: none;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #E84A27;
+            color: #fff;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-accent {
+            padding: 13px 20px;
+            background: #E84A27;
+            color: #fff;
+            border: none;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-accent:hover {
+            background: #c93b1c;
+        }
+
+        .btn-secondary {
+            background: #191919;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #fff;
+        }
+
+        /* ORDER ITEMS & PRICING */
+        .order-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #1e1e1e;
+            align-items: center;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 68px;
+            height: 86px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+            border: 1px solid #222;
+        }
+
+        .qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #333;
+            border-radius: 6px;
+            background: #000;
+            margin-top: 6px;
+        }
+
+        .qty-ctrl button {
+            width: 28px;
+            height: 28px;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .qty-ctrl span {
+            min-width: 26px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #bbb;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #333;
+            font-size: 17px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .coupon-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .coupon-row input {
+            flex: 1;
+            padding: 10px 12px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .coupon-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .coupon-chip {
+            background: #161616;
+            border: 1px dashed #444;
+            color: #ddd;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .coupon-chip:hover {
+            border-color: #E84A27;
+            color: #fff;
+        }
+
+        /* PAYMENT METHODS */
+        .payment-method {
+            padding: 16px;
+            border: 1px solid #2c2c2c;
+            background: #121212;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.2s;
+        }
+
+        .payment-method:hover:not(.disabled) {
+            border-color: #666;
+        }
+
+        .payment-method.selected {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.06);
+        }
+
+        .payment-method.disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .payment-method input[type="radio"] {
+            accent-color: #4ade80;
+            width: 18px;
+            height: 18px;
+        }
+
+        /* CONFIRMATION */
+        .conf-banner {
+            text-align: center;
+            padding: 26px 20px;
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .conf-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #111;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer h3 {
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        footer p {
+            margin-top: 8px;
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 12px 18px; }
+            .logo-container { width: auto; }
+            .logo-main { font-size: 28px; }
+            .split-grid { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            nav { grid-template-columns: 1fr auto; row-gap: 8px; }
+            .nav-left { grid-column: 1 / -1; order: 3; justify-content: center; gap: 16px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; }
+            .spacer { height: 112px; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+    <!-- PWA & Responsive Meta -->
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Lookify">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-180x180.png">
+    <link rel="stylesheet" href="/css/lookify-responsive.css">
+</head>
+
+<body>
+    <header>
+        <nav id="navbar">
+            <div class="nav-left nav-links">
+                <a href="women.html">Women <small>▾</small></a>
+                <a href="men.html">Men <small>▾</small></a>
+                <a href="accessories.html">Accessories <small>▾</small></a>
+                <a href="chatbot.html">AI Stylist</a>
+            </div>
+            <div class="logo-container" onclick="window.location.href='./index.html'">
+                <div class="logo-main">LOOKIFY</div>
+            </div>
+            <div class="nav-right">
+                <a href="profile.html" class="nav-icon-link" title="Profile">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <div class="nav-icon-link" title="Wishlist" onclick="LookifyStore.openWishlistDrawer()">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span id="wishlist-badge" class="nav-badge wishlist-count-badge">0</span>
+                </div>
+                <div class="nav-icon-link" title="Shopping Cart" onclick="LookifyStore.openCartDrawer()">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cart-badge" class="nav-badge cart-count-badge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="spacer"></div>
+
+    <div class="container">
+        <div class="checkout-top">
+            <h1>Checkout</h1>
+            <span id="checkout-mode-pill" class="mode-pill" style="display:none;"></span>
+        </div>
+
+        <div class="steps" id="progress-steps">
+            <div class="step active" id="step-1"><div class="step-num">1</div><span>Delivery Address</span></div>
+            <div class="step" id="step-2"><div class="step-num">2</div><span>Order Summary</span></div>
+            <div class="step" id="step-3"><div class="step-num">3</div><span>Payment Method</span></div>
+            <div class="step" id="step-4"><div class="step-num">4</div><span>Confirmation</span></div>
+        </div>
+
+        <div id="global-alert" class="alert-box"></div>
+
+        <!-- AUTH REQUIRED / EMPTY BAG PLACEHOLDERS -->
+        <div id="auth-required-box" class="section-box" style="display:none;text-align:center;padding:42px 24px;">
+            <h2 style="justify-content:center;border:none;">Sign In Required for Checkout</h2>
+            <p style="color:#aaa;font-size:14px;margin-bottom:22px;">Please sign in to access your saved delivery addresses, place orders, and download PDF invoices.</p>
+            <button class="btn-accent" id="btn-goto-signin" onclick="redirectToSignIn()">Sign In to Continue →</button>
+        </div>
+
+        <div id="empty-bag-box" class="section-box" style="display:none;text-align:center;padding:42px 24px;">
+            <h2 style="justify-content:center;border:none;">Your Checkout Bag is Empty</h2>
+            <p style="color:#aaa;font-size:14px;margin-bottom:22px;">Add products from the Lookify storefront before proceeding to checkout.</p>
+            <a href="index.html#search-section" class="btn-accent" style="display:inline-block;">Explore Storefront</a>
+        </div>
+
+        <!-- STEP 1: DELIVERY ADDRESS -->
+        <section id="section-address" class="checkout-section">
+            <div class="split-grid">
+                <div>
+                    <div class="section-box">
+                        <h2>
+                            <span>1. Delivery Address</span>
+                            <button type="button" class="btn-secondary" id="btn-toggle-addr-form" onclick="openAddressForm()">+ Add New Address</button>
+                        </h2>
+                        <div id="address-alert" class="alert-box"></div>
+                        <div id="saved-addresses" class="address-list"></div>
+                        <div id="pin-serviceability-box" style="display:none;padding:14px;border-radius:8px;background:#141414;border:1px solid #2b2b2b;font-size:12px;line-height:1.6;"></div>
+                    </div>
+
+                    <div class="section-box" id="address-form-box" style="display:none;">
+                        <h2 id="addr-form-title">Add Delivery Address</h2>
+                        <div id="addr-form-alert" class="alert-box"></div>
+                        <input type="hidden" id="edit-addr-id" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="addr-full-name">Full Name *</label>
+                                <input type="text" id="addr-full-name" placeholder="Recipient full name" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-mobile">Mobile Number (10 digits) *</label>
+                                <input type="tel" id="addr-mobile" placeholder="e.g. 9876543210" maxlength="14" inputmode="tel" autocomplete="tel">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="addr-house">House / Flat No. *</label>
+                                <input type="text" id="addr-house" placeholder="Flat 402, Tower B" maxlength="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-street">Building &amp; Street *</label>
+                                <input type="text" id="addr-street" placeholder="Building name, Street" maxlength="150">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="addr-locality">Locality / Area *</label>
+                                <input type="text" id="addr-locality" placeholder="Sector, Colony, Area" maxlength="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-landmark">Landmark (Optional)</label>
+                                <input type="text" id="addr-landmark" placeholder="Near Metro / Park" maxlength="120">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="addr-city">City *</label>
+                                <input type="text" id="addr-city" placeholder="Mumbai" maxlength="80">
+                            </div>
+                            <div class="form-group">
+                                <label for="addr-state">State *</label>
+                                <input type="text" id="addr-state" placeholder="Maharashtra" maxlength="80">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="addr-pincode">6-Digit Indian PIN Code *</label>
+                                <input type="text" id="addr-pincode" placeholder="e.g. 400053" maxlength="6" inputmode="numeric">
+                            </div>
+                            <div class="form-group">
+                                <label>Address Type *</label>
+                                <div class="type-selector">
+                                    <button type="button" class="type-btn selected" data-addr-type="Home" onclick="selectAddrType('Home')">Home</button>
+                                    <button type="button" class="type-btn" data-addr-type="Work" onclick="selectAddrType('Work')">Work</button>
+                                    <button type="button" class="type-btn" data-addr-type="Other" onclick="selectAddrType('Other')">Other</button>
+                                </div>
+                            </div>
+                        </div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#ccc;margin-bottom:16px;cursor:pointer;">
+                            <input type="checkbox" id="addr-is-default" style="width:16px;height:16px;accent-color:#4ade80;">
+                            Save as default delivery address
+                        </label>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <button type="button" class="btn-primary" style="flex:1;" id="btn-save-addr" onclick="saveCheckoutAddress()">Save Address</button>
+                            <button type="button" class="btn-secondary" onclick="closeAddressForm()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-box">
+                        <h2>Bag Preview</h2>
+                        <div id="step1-summary-items"></div>
+                        <div id="step1-pricing-rows" style="margin-top:12px;"></div>
+                        <button type="button" class="btn-primary" style="margin-top:16px;" id="btn-to-summary" onclick="goToSummaryStep()">Continue to Order Summary →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: ORDER SUMMARY -->
+        <section id="section-summary" class="checkout-section">
+            <div class="split-grid">
+                <div>
+                    <div class="section-box">
+                        <h2>
+                            <span>Delivering To</span>
+                            <button type="button" class="btn-secondary" onclick="goToStep(1)">Change Address</button>
+                        </h2>
+                        <div id="summary-selected-address" style="font-size:13px;color:#ddd;line-height:1.6;"></div>
+                        <div id="summary-delivery-eta" style="margin-top:10px;font-size:12px;color:#4ade80;"></div>
+                    </div>
+
+                    <div class="section-box">
+                        <h2>2. Review Items (<span id="summary-item-count">0</span>)</h2>
+                        <div id="summary-items-list"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-box">
+                        <h2>Price Details</h2>
+                        <div class="coupon-row">
+                            <input type="text" id="coupon-input" placeholder="Promo code (e.g. LOOKIFY10)">
+                            <button type="button" class="btn-secondary" onclick="applyCoupon()">Apply</button>
+                            <button type="button" class="btn-secondary" id="btn-clear-coupon" style="display:none;" onclick="clearCoupon()">Remove</button>
+                        </div>
+                        <div class="coupon-chips">
+                            <button type="button" class="coupon-chip" onclick="quickCoupon('LOOKIFY10')">LOOKIFY10 (10% off)</button>
+                            <button type="button" class="coupon-chip" onclick="quickCoupon('WELCOME200')">WELCOME200 (₹200 off)</button>
+                            <button type="button" class="coupon-chip" onclick="quickCoupon('FREESHIP')">FREESHIP</button>
+                        </div>
+                        <div id="coupon-feedback" style="font-size:12px;margin-bottom:12px;"></div>
+                        <div id="step2-pricing-rows"></div>
+                        <button type="button" class="btn-primary" style="margin-top:16px;" onclick="goToPaymentStep()">Continue to Payment →</button>
+                        <button type="button" class="btn-secondary" style="width:100%;margin-top:10px;" onclick="goToStep(1)">← Back to Address</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: PAYMENT METHOD -->
+        <section id="section-payment" class="checkout-section">
+            <div class="split-grid">
+                <div>
+                    <div class="section-box">
+                        <h2>3. Payment Method (Demonstration Mode)</h2>
+                        <div class="alert-box alert-info" style="display:block;">
+                            <strong>Demonstration Mode:</strong> No real financial transactions are processed. Never enter real banking credentials or UPI PINs.
+                        </div>
+                        <div id="payment-error-alert" class="alert-box"></div>
+
+                        <div class="payment-method selected" id="pm-upi_qr" onclick="selectPaymentType('upi_qr')">
+                            <input type="radio" name="pay_type" value="upi_qr" checked>
+                            <div>
+                                <strong>UPI QR Code (Demo)</strong>
+                                <p style="font-size:12px;color:#999;margin-top:2px;">Simulated scan-to-pay QR generated for your exact order total</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" id="pm-upi_id" onclick="selectPaymentType('upi_id')">
+                            <input type="radio" name="pay_type" value="upi_id">
+                            <div>
+                                <strong>UPI ID (Demo)</strong>
+                                <p style="font-size:12px;color:#999;margin-top:2px;">Validate UPI handle format (e.g. demo@upi) — no UPI PIN collected</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-method" id="pm-cod" onclick="selectPaymentType('cod')">
+                            <input type="radio" name="pay_type" value="cod" id="radio-cod">
+                            <div>
+                                <strong>Cash on Delivery (Demo)</strong>
+                                <p id="cod-subtext" style="font-size:12px;color:#999;margin-top:2px;">Pay upon simulated delivery</p>
+                            </div>
+                        </div>
+
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#aaa;margin-top:14px;cursor:pointer;">
+                            <input type="checkbox" id="simulate-failure-toggle" style="width:15px;height:15px;accent-color:#E84A27;">
+                            Simulate payment failure (Demo/QA testing)
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-box">
+                        <h2 id="pay-panel-title">UPI QR (Demo)</h2>
+                        <div style="text-align:center;margin:10px 0 18px;">
+                            <span style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;">Payable Amount</span>
+                            <div id="pay-display-total" style="font-size:30px;font-weight:900;color:#4ade80;margin-top:4px;">₹0</div>
+                        </div>
+
+                        <div id="area-upi_qr" style="text-align:center;margin-bottom:16px;">
+                            <div style="background:#fff;padding:14px;border-radius:10px;width:fit-content;margin:0 auto 10px;">
+                                <div id="qrcode"></div>
+                            </div>
+                            <p style="font-size:12px;color:#999;">Simulated QR for <strong style="color:#fff;">lookify@upi</strong></p>
+                        </div>
+
+                        <div id="area-upi_id" style="display:none;margin-bottom:16px;">
+                            <label for="upi-id-input" style="font-size:11px;color:#aaa;text-transform:uppercase;display:block;margin-bottom:6px;">Enter UPI ID (Demo)</label>
+                            <div style="display:flex;gap:8px;">
+                                <input type="text" id="upi-id-input" placeholder="e.g. dhiraj@upi" style="flex:1;padding:11px;background:#000;border:1px solid #333;color:#fff;border-radius:6px;">
+                                <button type="button" class="btn-secondary" onclick="verifyUpiId()">Verify</button>
+                            </div>
+                            <p id="upi-verify-msg" style="font-size:12px;margin-top:6px;display:none;"></p>
+                        </div>
+
+                        <div id="area-cod" style="display:none;text-align:center;padding:18px 12px;background:#121212;border-radius:8px;margin-bottom:16px;">
+                            <p style="font-size:13px;color:#ddd;">Pay via Cash or UPI when your simulated order is delivered.</p>
+                        </div>
+
+                        <button type="button" class="btn-primary" id="btn-place-order" onclick="placeOrder()">Confirm Demo Payment &amp; Place Order</button>
+                        <button type="button" class="btn-secondary" style="width:100%;margin-top:10px;" onclick="goToStep(2)">← Back to Order Summary</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: ORDER CONFIRMATION -->
+        <section id="section-confirmation" class="checkout-section">
+            <div class="conf-banner">
+                <div style="font-size:44px;margin-bottom:8px;">✓</div>
+                <h2 style="font-size:24px;font-weight:900;letter-spacing:1.5px;margin-bottom:8px;">Order Placed Successfully!</h2>
+                <p style="color:#bbb;font-size:13px;max-width:560px;margin:0 auto 14px;">
+                    Your Lookify demonstration order has been persisted.
+                    <span id="conf-email-note"></span>
+                </p>
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                    <span class="tag-pill" style="font-size:12px;padding:7px 14px;">Order ID: <strong id="conf-order-id" style="color:#fff;">—</strong></span>
+                    <span class="tag-pill" style="font-size:12px;padding:7px 14px;">Invoice #: <strong id="conf-invoice-no" style="color:#fff;">—</strong></span>
+                </div>
+                <div class="conf-actions">
+                    <a id="conf-track-link" href="track.html"><button type="button" class="btn-accent">Track Order</button></a>
+                    <a id="conf-invoice-link" href="#"><button type="button" class="btn-secondary">Download PDF Invoice</button></a>
+                    <a href="profile.html#order"><button type="button" class="btn-secondary">Your Orders</button></a>
+                    <a href="index.html"><button type="button" class="btn-primary" style="width:auto;">Continue Shopping</button></a>
+                </div>
+            </div>
+
+            <div class="split-grid">
+                <div class="section-box">
+                    <h2>Ordered Items</h2>
+                    <div id="conf-items-list"></div>
+                </div>
+                <div class="section-box">
+                    <h2>Order &amp; Delivery Summary</h2>
+                    <div id="conf-meta-details" style="font-size:13px;color:#ccc;line-height:1.7;margin-bottom:14px;"></div>
+                    <div id="conf-pricing-rows"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h3>LOOKIFY</h3>
+        <p>© 2026 Lookify · AI Fashion Studio</p>
+        <p class="lkf-dev-credit">Developed by <a href="https://dhirajjadhavportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="lkf-dev-link">Dhiraj Jadhav</a></p>
+    </footer>
+
+    <script src="/js/lookify-config.js"></script>
+    <script src="js/lookify-store.js"></script>
+    <script src="/js/lookify-pwa.js"></script>
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.body.innerHTML = '<h1 style="color:red;text-align:center;margin-top:20vh;">Please open Lookify via the Lookify web server instead of file://</h1>';
+            throw new Error('HTTP server required');
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const tokenParam = (urlParams.get('token') || '').trim();
+        const orderIdParam = (urlParams.get('order_id') || '').trim();
+        const rawDataParam = urlParams.get('data');
+
+        const checkoutState = {
+            user: null,
+            token: tokenParam,
+            idempotencyKey: '',
+            mode: 'cart',
+            items: [],
+            pricing: null,
+            delivery: null,
+            couponCode: '',
+            addresses: [],
+            selectedAddressId: '',
+            selectedAddrType: 'Home',
+            paymentType: 'upi_qr',
+            upiVerified: false,
+            isSubmitting: false,
+            confirmedOrder: null,
+        };
+
+        function esc(v) {
+            return LookifyStore.escapeHtml(v);
+        }
+
+        function fmt(v) {
+            return LookifyStore.formatPrice(v);
+        }
+
+        function showGlobalAlert(msg, kind = 'error') {
+            const el = document.getElementById('global-alert');
+            if (!el) return;
+            if (!msg) {
+                el.className = 'alert-box';
+                el.textContent = '';
+                return;
+            }
+            el.className = `alert-box alert-${kind}`;
+            el.textContent = msg;
+        }
+
+        function redirectToSignIn() {
+            const nextTarget = 'payment.html' + window.location.search;
+            window.location.href = `signin.html?next=${encodeURIComponent(nextTarget)}`;
+        }
+
+        function goToStep(stepNum) {
+            const map = {
+                1: 'section-address',
+                2: 'section-summary',
+                3: 'section-payment',
+                4: 'section-confirmation',
+            };
+            Object.values(map).forEach(id => document.getElementById(id).classList.remove('active'));
+            document.getElementById(map[stepNum]).classList.add('active');
+
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`step-${i}`);
+                el.classList.remove('active', 'done');
+                if (i < stepNum) el.classList.add('done');
+                if (i === stepNum) el.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function initCheckoutPage() {
+            try {
+                const sessRes = await fetch('/api/session', { credentials: 'same-origin' });
+                const sessData = await sessRes.json();
+                if (!sessRes.ok || !sessData.authenticated || !sessData.user) {
+                    document.getElementById('auth-required-box').style.display = 'block';
+                    return;
+                }
+                checkoutState.user = sessData.user;
+
+                // If reloading an order confirmation URL (?order_id=...)
+                if (orderIdParam) {
+                    const ordRes = await fetch(`/api/orders/${encodeURIComponent(orderIdParam)}`, { credentials: 'same-origin' });
+                    if (ordRes.ok) {
+                        const ordData = await ordRes.json();
+                        if (ordData && ordData.order) {
+                            renderConfirmation(ordData.order);
+                            return;
+                        }
+                    }
+                }
+
+                // Load items from token, raw data, or unified cart
+                let initialRawItems = [];
+                if (checkoutState.token) {
+                    const metaRes = await fetch(`/api/get_cart/${encodeURIComponent(checkoutState.token)}?meta=1`, { credentials: 'same-origin' });
+                    if (metaRes.ok) {
+                        const meta = await metaRes.json();
+                        if (meta.used && meta.order_id) {
+                            const ordRes = await fetch(`/api/orders/${encodeURIComponent(meta.order_id)}`, { credentials: 'same-origin' });
+                            if (ordRes.ok) {
+                                const ordData = await ordRes.json();
+                                if (ordData && ordData.order) {
+                                    renderConfirmation(ordData.order);
+                                    return;
+                                }
+                            }
+                        }
+                        checkoutState.idempotencyKey = meta.idempotency_key || '';
+                        checkoutState.mode = meta.mode || 'cart';
+                        initialRawItems = meta.items || [];
+                        if (meta.pincode && !LookifyStore.getDeliveryPincode()) {
+                            LookifyStore.setDeliveryPincode(meta.pincode);
+                        }
+                    } else {
+                        showGlobalAlert('Checkout session expired. Loaded your active shopping cart instead.', 'info');
+                    }
+                } else if (rawDataParam) {
+                    try {
+                        initialRawItems = JSON.parse(decodeURIComponent(rawDataParam));
+                    } catch (_) {
+                        initialRawItems = [];
+                    }
+                }
+
+                if (!initialRawItems.length) {
+                    const cartState = await LookifyStore.fetchCart();
+                    initialRawItems = cartState.cartItems || [];
+                }
+
+                if (!initialRawItems.length) {
+                    document.getElementById('empty-bag-box').style.display = 'block';
+                    return;
+                }
+
+                const modePill = document.getElementById('checkout-mode-pill');
+                if (modePill) {
+                    modePill.style.display = 'inline-block';
+                    modePill.textContent = checkoutState.mode === 'buy_now'
+                        ? 'Buy Now Express (Cart Preserved)'
+                        : 'Shopping Cart Checkout';
+                }
+
+                checkoutState.items = initialRawItems;
+                if (!checkoutState.idempotencyKey) {
+                    checkoutState.idempotencyKey = (window.crypto && crypto.randomUUID)
+                        ? crypto.randomUUID()
+                        : `idem-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+                }
+
+                await loadAddresses();
+                await refreshQuote();
+                goToStep(1);
+            } catch (err) {
+                console.error('Checkout init failed:', err);
+                showGlobalAlert('Unable to connect to the Lookify server on port 8000.');
+            }
+        }
+
+        async function loadAddresses() {
+            const res = await fetch('/api/addresses', { credentials: 'same-origin' });
+            if (res.status === 401) {
+                redirectToSignIn();
+                return;
+            }
+            const data = await res.json();
+            checkoutState.addresses = Array.isArray(data.addresses) ? data.addresses : [];
+            if (!checkoutState.selectedAddressId || !checkoutState.addresses.some(a => a.id === checkoutState.selectedAddressId)) {
+                const def = checkoutState.addresses.find(a => a.is_default) || checkoutState.addresses[0];
+                checkoutState.selectedAddressId = def ? def.id : '';
+            }
+            renderAddresses();
+            await updateSelectedAddressDelivery();
+        }
+
+        function formatAddrLines(a) {
+            const parts = [a.house_no, a.street, a.locality, a.landmark ? `Near ${a.landmark}` : '', a.city, a.state]
+                .filter(x => x && String(x).trim() !== '');
+            let txt = parts.join(', ');
+            if (a.pincode) txt += ` - ${a.pincode}`;
+            return txt;
+        }
+
+        function renderAddresses() {
+            const container = document.getElementById('saved-addresses');
+            if (!checkoutState.addresses.length) {
+                container.innerHTML = '<p style="color:#888;font-size:13px;grid-column:1/-1;">No saved delivery addresses yet. Add a new address below.</p>';
+                openAddressForm();
+                return;
+            }
+
+            container.innerHTML = checkoutState.addresses.map(a => {
+                const isSel = a.id === checkoutState.selectedAddressId;
+                return `
+                    <div class="address-card ${isSel ? 'selected' : ''}" onclick="selectAddress('${esc(a.id)}')">
+                        <div class="addr-badges">
+                            <span class="tag-pill">${esc(a.address_type || 'Home')}</span>
+                            ${a.is_default ? '<span class="tag-pill tag-default">Default</span>' : ''}
+                            ${isSel ? '<span style="margin-left:auto;color:#4ade80;font-weight:800;font-size:12px;">✓ Selected</span>' : ''}
+                        </div>
+                        <div class="addr-name">${esc(a.full_name || 'Customer')} · ${esc(a.mobile || 'Mobile missing')}</div>
+                        <div class="addr-text">${esc(formatAddrLines(a))}</div>
+                        <div class="addr-actions" onclick="event.stopPropagation();">
+                            <button type="button" class="link-action" onclick="editAddress('${esc(a.id)}')">Edit</button>
+                            ${!a.is_default ? `<button type="button" class="link-action" onclick="setDefaultAddress('${esc(a.id)}')">Set Default</button>` : ''}
+                            <button type="button" class="link-action" onclick="deleteAddress('${esc(a.id)}')">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function selectAddress(id) {
+            checkoutState.selectedAddressId = id;
+            renderAddresses();
+            await updateSelectedAddressDelivery();
+            await refreshQuote();
+        }
+
+        async function updateSelectedAddressDelivery() {
+            const box = document.getElementById('pin-serviceability-box');
+            const addr = checkoutState.addresses.find(a => a.id === checkoutState.selectedAddressId);
+            if (!addr || !addr.pincode) {
+                box.style.display = 'none';
+                return;
+            }
+            const sub = checkoutState.pricing ? checkoutState.pricing.selling_subtotal : 0;
+            const res = await LookifyStore.checkDeliveryPincode(addr.pincode, sub);
+            const d = res.data || {};
+            checkoutState.delivery = d;
+            box.style.display = 'block';
+            if (!d.valid || !d.serviceable) {
+                box.style.borderColor = 'rgba(239,68,68,0.5)';
+                box.innerHTML = `<span style="color:#ff8a8a;font-weight:700;">✕ Delivery Unavailable:</span> ${esc(d.message || d.error || 'Unserviceable PIN')}<br><span style="color:#888;">${esc(d.disclaimer || '')}</span>`;
+            } else {
+                box.style.borderColor = 'rgba(74,222,128,0.4)';
+                box.innerHTML = `
+                    <div style="color:#4ade80;font-weight:700;">✓ Serviceable PIN ${esc(d.pincode)} — ${esc(d.zone)}</div>
+                    <div>Estimated Delivery: <strong>${esc(d.estimated_delivery_date)}</strong> (${esc(d.estimated_delivery_window)})</div>
+                    <div>Shipping: ${d.free_delivery_eligible ? '<span style="color:#4ade80;">FREE</span>' : `₹${d.standard_delivery_charge} (Free on ₹${d.free_delivery_threshold}+)`} · COD: ${d.cod_available ? 'Available' : 'Unavailable'}</div>
+                    <div style="color:#888;font-size:11px;margin-top:3px;">${esc(d.disclaimer || '')}</div>
+                `;
+            }
+        }
+
+        function openAddressForm(addr = null) {
+            document.getElementById('address-form-box').style.display = 'block';
+            document.getElementById('addr-form-alert').className = 'alert-box';
+            if (addr) {
+                document.getElementById('addr-form-title').textContent = 'Edit Delivery Address';
+                document.getElementById('edit-addr-id').value = addr.id || '';
+                document.getElementById('addr-full-name').value = addr.full_name || '';
+                document.getElementById('addr-mobile').value = addr.mobile || '';
+                document.getElementById('addr-house').value = addr.house_no || '';
+                document.getElementById('addr-street').value = addr.street || '';
+                document.getElementById('addr-locality').value = addr.locality || '';
+                document.getElementById('addr-landmark').value = addr.landmark || '';
+                document.getElementById('addr-city').value = addr.city || '';
+                document.getElementById('addr-state').value = addr.state || '';
+                document.getElementById('addr-pincode').value = addr.pincode || LookifyStore.getDeliveryPincode() || '';
+                document.getElementById('addr-is-default').checked = Boolean(addr.is_default);
+                selectAddrType(addr.address_type || 'Home');
+            } else {
+                document.getElementById('addr-form-title').textContent = 'Add Delivery Address';
+                document.getElementById('edit-addr-id').value = '';
+                document.getElementById('addr-full-name').value = (checkoutState.user && checkoutState.user.name) || '';
+                document.getElementById('addr-mobile').value = (checkoutState.user && checkoutState.user.phone) || '';
+                document.getElementById('addr-house').value = '';
+                document.getElementById('addr-street').value = '';
+                document.getElementById('addr-locality').value = '';
+                document.getElementById('addr-landmark').value = '';
+                document.getElementById('addr-city').value = '';
+                document.getElementById('addr-state').value = '';
+                document.getElementById('addr-pincode').value = LookifyStore.getDeliveryPincode() || '';
+                document.getElementById('addr-is-default').checked = checkoutState.addresses.length === 0;
+                selectAddrType('Home');
+            }
+            document.getElementById('address-form-box').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeAddressForm() {
+            document.getElementById('address-form-box').style.display = 'none';
+        }
+
+        function selectAddrType(type) {
+            checkoutState.selectedAddrType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.getAttribute('data-addr-type') === type);
+            });
+        }
+
+        function editAddress(id) {
+            const addr = checkoutState.addresses.find(a => a.id === id);
+            if (addr) openAddressForm(addr);
+        }
+
+        async function setDefaultAddress(id) {
+            const res = await fetch(`/api/addresses/${encodeURIComponent(id)}/default`, {
+                method: 'POST',
+                credentials: 'same-origin',
+            });
+            if (res.ok) {
+                await loadAddresses();
+                await refreshQuote();
+            }
+        }
+
+        async function deleteAddress(id) {
+            if (!confirm('Delete this saved address?')) return;
+            const res = await fetch(`/api/addresses/${encodeURIComponent(id)}`, {
+                method: 'DELETE',
+                credentials: 'same-origin',
+            });
+            if (res.ok) {
+                await loadAddresses();
+                await refreshQuote();
+            }
+        }
+
+        async function saveCheckoutAddress() {
+            const alertEl = document.getElementById('addr-form-alert');
+            alertEl.className = 'alert-box';
+
+            const payload = {
+                full_name: document.getElementById('addr-full-name').value.trim(),
+                mobile: document.getElementById('addr-mobile').value.trim(),
+                house_no: document.getElementById('addr-house').value.trim(),
+                street: document.getElementById('addr-street').value.trim(),
+                locality: document.getElementById('addr-locality').value.trim(),
+                landmark: document.getElementById('addr-landmark').value.trim(),
+                city: document.getElementById('addr-city').value.trim(),
+                state: document.getElementById('addr-state').value.trim(),
+                pincode: document.getElementById('addr-pincode').value.trim(),
+                address_type: checkoutState.selectedAddrType,
+                is_default: document.getElementById('addr-is-default').checked,
+            };
+
+            const editId = document.getElementById('edit-addr-id').value.trim();
+            const isEdit = Boolean(editId) && !editId.startsWith('legacy-');
+            const url = isEdit ? `/api/addresses/${encodeURIComponent(editId)}` : '/api/addresses';
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const btn = document.getElementById('btn-save-addr');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alertEl.className = 'alert-box alert-error';
+                    alertEl.textContent = data.error || 'Could not save address.';
+                    return;
+                }
+                if (data.address && data.address.id) {
+                    checkoutState.selectedAddressId = data.address.id;
+                }
+                closeAddressForm();
+                await loadAddresses();
+                await refreshQuote();
+            } catch (err) {
+                alertEl.className = 'alert-box alert-error';
+                alertEl.textContent = 'Network error while saving address.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Address';
+            }
+        }
+
+        async function refreshQuote() {
+            const selAddr = checkoutState.addresses.find(a => a.id === checkoutState.selectedAddressId);
+            const pin = (selAddr && selAddr.pincode) || LookifyStore.getDeliveryPincode() || '';
+            const res = await fetch('/api/checkout/quote', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    token: checkoutState.token || undefined,
+                    items: checkoutState.items,
+                    pincode: pin || undefined,
+                    coupon_code: checkoutState.couponCode || undefined,
+                }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                showGlobalAlert(data.error || 'Could not verify items in your checkout bag.');
+                return false;
+            }
+            showGlobalAlert('');
+            checkoutState.items = data.items;
+            checkoutState.pricing = data.pricing;
+            checkoutState.delivery = data.delivery;
+
+            const fb = document.getElementById('coupon-feedback');
+            const clrBtn = document.getElementById('btn-clear-coupon');
+            if (checkoutState.couponCode) {
+                if (data.coupon_error) {
+                    fb.style.color = '#ff8a8a';
+                    fb.textContent = data.coupon_error;
+                    checkoutState.couponCode = '';
+                    clrBtn.style.display = 'none';
+                } else if (data.coupon_applied) {
+                    fb.style.color = '#4ade80';
+                    fb.textContent = `✓ Coupon ${data.coupon_applied} applied!`;
+                    clrBtn.style.display = 'inline-block';
+                }
+            } else {
+                fb.textContent = '';
+                clrBtn.style.display = 'none';
+            }
+
+            renderPricingAndItems();
+            return true;
+        }
+
+        function buildPricingHtml(p) {
+            if (!p) return '';
+            const shipText = p.shipping_charge === 0
+                ? '<span style="color:#4ade80;">FREE</span>'
+                : fmt(p.shipping_charge);
+            return `
+                <div class="price-row"><span>Original MRP (${p.item_count} item${p.item_count === 1 ? '' : 's'})</span><span>${fmt(p.mrp_total)}</span></div>
+                <div class="price-row"><span>Product Discount</span><span style="color:#4ade80;">−${fmt(p.product_discount)}</span></div>
+                <div class="price-row"><span>Selling Subtotal</span><span>${fmt(p.selling_subtotal)}</span></div>
+                ${p.coupon_discount > 0 ? `<div class="price-row"><span>Coupon (${esc(p.coupon_applied)})</span><span style="color:#4ade80;">−${fmt(p.coupon_discount)}</span></div>` : ''}
+                <div class="price-row"><span>Shipping Charges</span><span>${shipText}</span></div>
+                <div class="price-row"><span>Applicable Taxes (GST ${p.tax_rate_percent}%)</span><span>${fmt(p.tax_amount)}</span></div>
+                ${p.total_savings > 0 ? `<div class="price-row" style="color:#4ade80;font-weight:700;"><span>Total Savings</span><span>${fmt(p.total_savings)}</span></div>` : ''}
+                <div class="total-row"><span>Final Payable</span><span>${fmt(p.final_total)}</span></div>
+            `;
+        }
+
+        function renderPricingAndItems() {
+            const p = checkoutState.pricing;
+            if (!p) return;
+
+            document.getElementById('step1-summary-items').innerHTML = checkoutState.items.map(it => `
+                <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1e1e1e;">
+                    <img src="${esc(LookifyStore.normalizeImage(it.image))}" onerror="this.src='/hoodie.jpg'" style="width:44px;height:56px;object-fit:cover;border-radius:4px;">
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.name)}</div>
+                        <div style="font-size:11px;color:#888;">Size ${esc(it.size)} · Qty ${it.qty}</div>
+                    </div>
+                    <div style="font-size:12px;font-weight:700;">${fmt(it.line_total)}</div>
+                </div>
+            `).join('');
+            document.getElementById('step1-pricing-rows').innerHTML = buildPricingHtml(p);
+
+            document.getElementById('summary-item-count').textContent = String(p.item_count);
+            document.getElementById('summary-items-list').innerHTML = checkoutState.items.map((it, idx) => {
+                const detailHref = `product.html?id=${encodeURIComponent(it.id)}`;
+                const hasMrp = it.original_price > it.unit_price;
+                return `
+                    <div class="order-item">
+                        <a href="${detailHref}"><img src="${esc(LookifyStore.normalizeImage(it.image))}" onerror="this.src='/hoodie.jpg'" alt="${esc(it.name)}"></a>
+                        <div style="flex:1;">
+                            <a href="${detailHref}" style="font-size:14px;font-weight:700;">${esc(it.name)}</a>
+                            <div style="font-size:11px;color:#888;margin-top:3px;">ID: ${esc(it.id)} · Size: <strong>${esc(it.size)}</strong></div>
+                            <div style="margin-top:5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;">
+                                <span style="font-size:13px;font-weight:700;">${fmt(it.unit_price)}</span>
+                                ${hasMrp ? `<span style="font-size:11px;color:#777;text-decoration:line-through;">${fmt(it.original_price)}</span>` : ''}
+                                ${it.discount_percent > 0 ? `<span style="font-size:11px;color:#E84A27;font-weight:700;">${it.discount_percent}% OFF</span>` : ''}
+                            </div>
+                            <div class="qty-ctrl">
+                                <button type="button" onclick="updateItemQty(${idx}, -1)">−</button>
+                                <span>${it.qty}</span>
+                                <button type="button" onclick="updateItemQty(${idx}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:15px;font-weight:800;">${fmt(it.line_total)}</div>
+                            ${it.line_discount > 0 ? `<div style="font-size:11px;color:#4ade80;">Saved ${fmt(it.line_discount)}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('step2-pricing-rows').innerHTML = buildPricingHtml(p);
+
+            // Step 3 display + QR
+            document.getElementById('pay-display-total').textContent = fmt(p.final_total);
+            const qrEl = document.getElementById('qrcode');
+            if (qrEl && window.QRCode) {
+                qrEl.innerHTML = '';
+                new QRCode(qrEl, {
+                    text: `upi://pay?pa=lookify@upi&pn=Lookify&am=${p.final_total}&cu=INR`,
+                    width: 132,
+                    height: 132,
+                });
+            }
+
+            // Update COD availability
+            const codCard = document.getElementById('pm-cod');
+            const codRadio = document.getElementById('radio-cod');
+            const codText = document.getElementById('cod-subtext');
+            const codOk = checkoutState.delivery ? Boolean(checkoutState.delivery.cod_available) : true;
+            codCard.classList.toggle('disabled', !codOk);
+            codRadio.disabled = !codOk;
+            codText.textContent = codOk
+                ? 'Pay via Cash or UPI upon simulated delivery'
+                : (checkoutState.delivery.cod_reason || 'Cash on Delivery unavailable for this PIN / order total');
+            if (!codOk && checkoutState.paymentType === 'cod') {
+                selectPaymentType('upi_qr');
+            }
+        }
+
+        async function updateItemQty(idx, delta) {
+            const it = checkoutState.items[idx];
+            if (!it) return;
+            const nextQty = Math.max(1, Math.min(20, Number(it.qty || 1) + delta));
+            if (nextQty === it.qty) return;
+            it.qty = nextQty;
+            await refreshQuote();
+        }
+
+        function quickCoupon(code) {
+            document.getElementById('coupon-input').value = code;
+            applyCoupon();
+        }
+
+        async function applyCoupon() {
+            checkoutState.couponCode = document.getElementById('coupon-input').value.trim().toUpperCase();
+            await refreshQuote();
+        }
+
+        async function clearCoupon() {
+            checkoutState.couponCode = '';
+            document.getElementById('coupon-input').value = '';
+            await refreshQuote();
+        }
+
+        async function goToSummaryStep() {
+            const alertEl = document.getElementById('address-alert');
+            alertEl.className = 'alert-box';
+            const addr = checkoutState.addresses.find(a => a.id === checkoutState.selectedAddressId);
+            if (!addr) {
+                alertEl.className = 'alert-box alert-error';
+                alertEl.textContent = 'Please add and select a delivery address to continue.';
+                return;
+            }
+            if (!addr.full_name || !addr.mobile || !addr.house_no || !addr.street || !addr.locality || !addr.city || !addr.state || !/^[1-9][0-9]{5}$/.test(addr.pincode || '')) {
+                alertEl.className = 'alert-box alert-error';
+                alertEl.textContent = 'This address is missing required fields (mobile, locality, or valid 6-digit PIN). Please click Edit to complete it.';
+                return;
+            }
+            await updateSelectedAddressDelivery();
+            if (checkoutState.delivery && !checkoutState.delivery.serviceable) {
+                alertEl.className = 'alert-box alert-error';
+                alertEl.textContent = checkoutState.delivery.message || 'Selected PIN code is not serviceable.';
+                return;
+            }
+            LookifyStore.setDeliveryPincode(addr.pincode);
+            await refreshQuote();
+            document.getElementById('summary-selected-address').innerHTML = `
+                <strong>${esc(addr.full_name)}</strong> (${esc(addr.address_type)}) · ${esc(addr.mobile)}<br>
+                ${esc(formatAddrLines(addr))}
+            `;
+            document.getElementById('summary-delivery-eta').textContent = checkoutState.delivery
+                ? `Simulated Estimated Delivery: ${checkoutState.delivery.estimated_delivery_date} (${checkoutState.delivery.estimated_delivery_window})`
+                : '';
+            goToStep(2);
+        }
+
+        function goToPaymentStep() {
+            document.getElementById('payment-error-alert').className = 'alert-box';
+            goToStep(3);
+        }
+
+        function selectPaymentType(type) {
+            if (type === 'cod' && document.getElementById('pm-cod').classList.contains('disabled')) {
+                return;
+            }
+            checkoutState.paymentType = type;
+            ['upi_qr', 'upi_id', 'cod'].forEach(k => {
+                const card = document.getElementById(`pm-${k}`);
+                const area = document.getElementById(`area-${k}`);
+                const radio = card.querySelector('input[type="radio"]');
+                card.classList.toggle('selected', k === type);
+                radio.checked = (k === type);
+                area.style.display = (k === type) ? 'block' : 'none';
+            });
+            const titles = {
+                upi_qr: 'UPI QR (Demo)',
+                upi_id: 'UPI ID (Demo)',
+                cod: 'Cash on Delivery (Demo)',
+            };
+            document.getElementById('pay-panel-title').textContent = titles[type];
+        }
+
+        function verifyUpiId() {
+            const val = document.getElementById('upi-id-input').value.trim();
+            const msg = document.getElementById('upi-verify-msg');
+            msg.style.display = 'block';
+            if (/^[a-zA-Z0-9._-]{2,64}@[a-zA-Z]{2,32}$/.test(val)) {
+                checkoutState.upiVerified = true;
+                msg.style.color = '#4ade80';
+                msg.textContent = `✓ UPI handle ${val} format verified (Demo Mode — no PIN required).`;
+            } else {
+                checkoutState.upiVerified = false;
+                msg.style.color = '#ff8a8a';
+                msg.textContent = 'Enter a valid UPI ID (e.g. name@upi).';
+            }
+        }
+
+        async function placeOrder() {
+            if (checkoutState.isSubmitting) return;
+            const errEl = document.getElementById('payment-error-alert');
+            errEl.className = 'alert-box';
+
+            const payType = checkoutState.paymentType;
+            let payDetail = '';
+            if (payType === 'upi_id') {
+                payDetail = document.getElementById('upi-id-input').value.trim();
+                if (!/^[a-zA-Z0-9._-]{2,64}@[a-zA-Z]{2,32}$/.test(payDetail)) {
+                    errEl.className = 'alert-box alert-error';
+                    errEl.textContent = 'Please enter a valid UPI ID (e.g. name@upi) before placing your order.';
+                    return;
+                }
+            }
+
+            checkoutState.isSubmitting = true;
+            const btn = document.getElementById('btn-place-order');
+            btn.disabled = true;
+            btn.textContent = 'Processing Demo Payment...';
+
+            const payload = {
+                checkout_token: checkoutState.token || undefined,
+                idempotency_key: checkoutState.idempotencyKey,
+                mode: checkoutState.mode,
+                address_id: checkoutState.selectedAddressId,
+                items: checkoutState.items.map(i => ({ id: i.id, size: i.size, qty: i.qty })),
+                coupon_code: checkoutState.couponCode || undefined,
+                payment_type: payType,
+                payment_detail: payDetail,
+                simulate_failure: document.getElementById('simulate-failure-toggle').checked,
+                cart_id: localStorage.getItem('lookify_cart_id') || undefined,
+            };
+
+            try {
+                const res = await fetch('/api/checkout', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+
+                if (res.status === 401) {
+                    redirectToSignIn();
+                    return;
+                }
+
+                if (res.status === 409 && data.order) {
+                    renderConfirmation(data.order);
+                    return;
+                }
+
+                if (!res.ok || !data.success || !data.order) {
+                    errEl.className = 'alert-box alert-error';
+                    errEl.textContent = data.error || 'Demo payment failed. Please retry or choose another method.';
+                    checkoutState.isSubmitting = false;
+                    btn.disabled = false;
+                    btn.textContent = 'Retry Demo Payment';
+                    return;
+                }
+
+                await LookifyStore.fetchCart();
+                try {
+                    history.replaceState(null, '', `payment.html?order_id=${encodeURIComponent(data.order.order_id)}`);
+                } catch (_) {}
+                renderConfirmation(data.order);
+            } catch (err) {
+                console.error('Checkout submission error:', err);
+                errEl.className = 'alert-box alert-error';
+                errEl.textContent = 'Connection error while placing order. Please try again.';
+                checkoutState.isSubmitting = false;
+                btn.disabled = false;
+                btn.textContent = 'Retry Demo Payment';
+            }
+        }
+
+        function renderConfirmation(order) {
+            checkoutState.confirmedOrder = order;
+            document.getElementById('conf-order-id').textContent = order.order_id;
+            document.getElementById('conf-invoice-no').textContent = order.invoice_number || order.order_id;
+            document.getElementById('conf-email-note').textContent = order.email
+                ? `Account: ${order.email}.`
+                : '';
+
+            document.getElementById('conf-track-link').href = `track.html?order_id=${encodeURIComponent(order.order_id)}`;
+            document.getElementById('conf-invoice-link').href = `/api/orders/${encodeURIComponent(order.order_id)}/invoice`;
+
+            document.getElementById('conf-items-list').innerHTML = (order.items || []).map(it => `
+                <div class="order-item">
+                    <a href="product.html?id=${encodeURIComponent(it.id)}">
+                        <img src="${esc(LookifyStore.normalizeImage(it.image))}" onerror="this.src='/hoodie.jpg'" alt="${esc(it.name)}">
+                    </a>
+                    <div style="flex:1;">
+                        <a href="product.html?id=${encodeURIComponent(it.id)}" style="font-size:14px;font-weight:700;">${esc(it.name)}</a>
+                        <div style="font-size:12px;color:#999;margin-top:3px;">Size: ${esc(it.size)} · Qty: ${it.qty} · Unit: ${fmt(it.unit_price || it.price)}</div>
+                    </div>
+                    <div style="font-size:14px;font-weight:800;">${fmt(it.line_total || ((it.price || 0) * (it.qty || 1)))}</div>
+                </div>
+            `).join('');
+
+            const addr = order.address || {};
+            const deliv = order.delivery || {};
+            document.getElementById('conf-meta-details').innerHTML = `
+                <div><strong>Status:</strong> <span style="color:#4ade80;">${esc(order.status)}</span></div>
+                <div><strong>Payment:</strong> ${esc(order.payment)} — ${esc(order.payment_status)}</div>
+                <div><strong>Estimated Delivery (Simulated):</strong> ${esc(deliv.estimated_delivery_date || '3–5 business days')}</div>
+                <div style="margin-top:6px;"><strong>Delivery Address:</strong><br>${esc(addr.full_name || order.customer_name || '')} · ${esc(addr.mobile || '')}<br>${esc(formatAddrLines(addr))}</div>
+            `;
+            document.getElementById('conf-pricing-rows').innerHTML = buildPricingHtml(order.pricing);
+            goToStep(4);
+        }
+
+        initCheckoutPage();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Lookify – Style That Understands You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;500;700;900&family=Bangers&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* === NO CHANGES MADE TO EXISTING STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            /* The properties from header are moved to nav for glassmorphism effect */
+        }
+
+        nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 15px 40px;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.4s ease, backdrop-filter 0.4s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            width: 250px;
+            /* Ensure enough space */
+            transform-origin: center;
+            transition: transform 0.3s;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-main {
+            font-size: 42px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            /* Extra Bold / Black */
+            font-style: italic;
+            /* Dynamic Feel */
+            letter-spacing: -2px;
+            /* Tight tracking */
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            /* Soft glow/shadow */
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+        }
+
+        /* Fashion Stitch Effect */
+        .logo-main::after {
+            content: '';
+            position: absolute;
+            top: 55%;
+            left: -5%;
+            width: 110%;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #E84A27 0, #E84A27 12px, transparent 12px, transparent 24px);
+            transform: translateY(-50%) rotate(-3deg);
+            z-index: 3;
+            pointer-events: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Loose Thread Dangle */
+        .logo-main::before {
+            content: '';
+            position: absolute;
+            right: 1px;
+            top: 55%;
+            width: 3px;
+            height: 25px;
+            background: #E84A27;
+            transform: rotate(15deg);
+            z-index: 3;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+
+
+        .nav-left {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-icon-link {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-icon-link:hover {
+            opacity: 0.7;
+        }
+
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #ff3e3e;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #111;
+        }
+
+        /* HERO SLIDER REFINEMENT */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide-content .sub-heading {
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .slide-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.6, 0.3, 1) 0.6s;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-content button {
+            padding: 14px 40px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            opacity: 0;
+            border-radius: 50px;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.8s;
+        }
+
+        .slide.active .sub-heading,
+        .slide.active h1,
+        .slide.active button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            transform: translateY(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 1px;
+            bottom: -6px;
+            left: 0;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SLIDER */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease-in-out, visibility 1.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1);
+            transition: transform 8s linear;
+        }
+
+        .slide.active .slide-bg {
+            transform: scale(1.15);
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .slide-content h1 {
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.2, 0.6, 0.3, 1) 0.5s;
+        }
+
+        .slide-content p {
+            font-size: clamp(14px, 2vw, 20px);
+            opacity: 0;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.6, 0.3, 1) 0.7s;
+        }
+
+        .slide-content button {
+            padding: 15px 45px;
+            background: white;
+            color: black;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.6, 0.3, 1) 0.9s;
+        }
+
+        .slide.active .slide-content h1,
+        .slide.active .slide-content p,
+        .slide.active .slide-content button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Slider Controls */
+        .slider-dots {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+            border-color: white;
+            transform: scale(1.2);
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            transform: translateY(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .product img {
+            width: 100%;
+            filter: grayscale(100%);
+            transition: 0.4s;
+        }
+
+        .product:hover img {
+            transform: scale(1.05);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .split img {
+            width: 100%;
+            filter: grayscale(100%);
+        }
+
+        footer {
+            background: #111;
+            padding: 50px;
+            text-align: center;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === NEW EXTENDED SECTIONS WITH ANIMATIONS === */
+        .parallax {
+            height: 70vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        .parallax::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 50px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUpStats 1s ease forwards;
+        }
+
+        .stat-item:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-item:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .stat-item:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .stat-item:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .testimonial:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .testimonial:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        }
+
+        @keyframes fadeUpStats {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* === FASHION RUNWAY SCROLL === */
+        .runway-container {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+        }
+
+        .runway-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+        }
+
+        .runway-track:hover {
+            animation-play-state: paused;
+        }
+
+        .runway-item {
+            width: 300px;
+            height: 450px;
+            margin: 0 15px;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .runway-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .runway-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .runway-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .runway-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            backdrop-filter: blur(5px);
+            padding: 20px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===============================
+   SEARCH RESULTS → ORIGINAL COLORS
+   =============================== */
+        #searchResults .product img {
+            filter: grayscale(0%) !important;
+        }
+
+        /* === WISHLIST DRAWER STYLES === */
+        #wishlist-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: #111;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #wishlist-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        #wishlist-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .wishlist-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+            align-items: center;
+        }
+
+        .wishlist-item img {
+            width: 70px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .wishlist-item-info {
+            flex-grow: 1;
+        }
+
+        .wishlist-item-info h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .wishlist-item-info p {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: left;
+            padding: 5px 0;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            color: #ff6b6b;
+        }
+
+        .wishlist-add-cart {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .wishlist-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 1000;
+            display: none;
+        }
+
+        .wishlist-overlay.active {
+            display: block;
+        }
+
+        .heart-icon {
+            cursor: pointer;
+            transition: 0.2s;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .heart-icon.active {
+            fill: #ff3e3e;
+            stroke: #ff3e3e;
+        }
+
+        /* Search Bar Wishlist Button */
+        #wishlist-trigger {
+            position: relative;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        #wishlist-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff3e3e;
+            color: rgb(166, 29, 29);
+            font-size: 10px;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Product Card Wishlist Icon */
+        .product-wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #000;
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .product-wishlist-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        #searchResults .product {
+            position: relative;
+        }
+
+        /* === FASHION TICKER === */
+        .fashion-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            background: #E84A27;
+            /* Burnt Orange/Red style */
+            color: #000;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 3px solid #000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            /* Scroll half the width (since content is duplicated) */
+            animation: scrollTicker 20s linear infinite;
+        }
+
+        .ticker-item {
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-item::after {
+            content: "◆";
+            margin-left: 40px;
+            opacity: 1;
+        }
+
+        @keyframes scrollTicker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Push Navbar down */
+        nav#navbar {
+            top: 35px !important;
+        }
+
+        /* Ensure smooth scroll behavior isn't affected */
+        html {
+            scroll-padding-top: 100px;
+        }
+    </style>
+    <!-- PWA & Responsive Meta -->
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Lookify">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-180x180.png">
+    <link rel="stylesheet" href="/css/lookify-responsive.css">
+</head>
+
+<body class="has-ticker">
+    <!-- FASHION TICKER -->
+    <div class="fashion-ticker">
+        <div class="ticker-track">
+            <!-- Original Set -->
+            <div class="ticker-item">NEW SEASON ARRIVALS</div>
+            <div class="ticker-item">FREE SHIPPING ON ALL ORDERS</div>
+            <div class="ticker-item">LIMITED EDITION DROPS</div>
+            <div class="ticker-item">PREMIUM STREETWEAR</div>
+            <div class="ticker-item">DESIGNED IN FUTURE</div>
+            <div class="ticker-item">JOIN THE REVOLUTION</div>
+
+            <!-- Duplicate Set for Infinite Scroll -->
+            <div class="ticker-item">NEW SEASON ARRIVALS</div>
+            <div class="ticker-item">FREE SHIPPING ON ALL ORDERS</div>
+            <div class="ticker-item">LIMITED EDITION DROPS</div>
+            <div class="ticker-item">PREMIUM STREETWEAR</div>
+            <div class="ticker-item">DESIGNED IN FUTURE</div>
+            <div class="ticker-item">JOIN THE REVOLUTION</div>
+        </div>
+    </div>
+    <header>
+        <nav id="navbar">
+            <div class="nav-left nav-links">
+                <a href="women.html">Women <small>▾</small></a>
+                <a href="men.html">Men <small>▾</small></a>
+                <a href="accessories.html">Accessories <small>▾</small></a>
+                <a href="chatbot.html">AI Stylist</a>
+            </div>
+
+            <div class="logo-container" onclick="window.location.href='./index.html'">
+                <div class="logo-main" data-text="LOOKIFY">LOOKIFY</div>
+            </div>
+
+            <div class="nav-right">
+                <a href="profile.html" class="nav-icon-link" title="Profile">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <div id="wishlist-trigger-final" class="nav-icon-link" onclick="LookifyStore.openWishlistDrawer()"
+                    style="cursor:pointer;" title="Wishlist">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span id="wishlist-badge" class="badge wishlist-count-badge">0</span>
+                </div>
+                <a href="/studio/" data-studio-route="/" class="nav-icon-link" title="Visual Search (Camera)">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                        </path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="#search-section" class="nav-icon-link" title="Search">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </a>
+                <div class="nav-icon-link" title="Cart" onclick="LookifyStore.openCartDrawer()" style="cursor:pointer;">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cart-badge" class="badge cart-count-badge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-slider">
+        <div class="slides-container">
+            <div class="slide active">
+                <div class="slide-bg" style="background-image: url('./image.jpg'); background-position: center top;">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Essentials for every moment</p>
+                    <h1>MATCHING STYLE</h1>
+                    <button onclick="window.location.href='#search-section'">Shop Now</button>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=2070&auto=format&fit=crop');">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Timeless pieces for the modern visionary</p>
+                    <h1>ARCHIVE ESSENTIALS</h1>
+                    <button onclick="window.location.href='men.html'">Shop Men</button>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background-image: url('./index.jpg'); background-position: center;">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Urban exploration redefined</p>
+                    <h1>URBAN VIBE</h1>
+                    <button onclick="window.location.href='women.html'">Shop Women</button>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1492288991661-058aa541ff43?q=80&w=2070&auto=format&fit=crop');">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Elegance in every movement</p>
+                    <h1>URBAN DRIFT</h1>
+                    <button onclick="window.location.href='accessories.html'">Shop Accessories</button>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop');">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Visionary style for the bold</p>
+                    <h1>TIMELESS PIECES</h1>
+                    <button onclick="window.location.href='product.html?id=LKF-M-001'">Explore Featured</button>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop');">
+                </div>
+                <div class="slide-content">
+                    <p class="sub-heading">Modern aesthetics redefined</p>
+                    <h1>VISIONARY STYLE</h1>
+                    <button onclick="window.location.href='#search-section'">Shop Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-nav">
+            <div class="nav-btn" onclick="prevHeroSlide()">❮</div>
+            <div class="nav-btn" onclick="nextHeroSlide()">❯</div>
+        </div>
+
+        <div class="slider-dots">
+            <div class="dot active" onclick="goToHeroSlide(0)"></div>
+            <div class="dot" onclick="goToHeroSlide(1)"></div>
+            <div class="dot" onclick="goToHeroSlide(2)"></div>
+            <div class="dot" onclick="goToHeroSlide(3)"></div>
+            <div class="dot" onclick="goToHeroSlide(4)"></div>
+            <div class="dot" onclick="goToHeroSlide(5)"></div>
+        </div>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="section" id="search-section">
+        <h2 class="section-title">FIND YOUR LOOK</h2>
+
+        <div
+            style="text-align: center; margin-bottom: 18px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div style="position: relative; width: 60%; min-width: 260px; max-width: 520px;">
+                <input type="text" id="searchInput" placeholder="Search 'Black Shirt', 'Hoodie', 'Women Top', 'Sneakers', 'Watch'..."
+                    style="padding: 15px 24px; width: 100%; border-radius: 30px; border: 1px solid #333; background: #111; color: white; outline: none; font-size: 15px;">
+            </div>
+            <button onclick="searchProducts()"
+                style="padding: 15px 30px; border-radius: 30px; border: none; background: white; color: black; font-weight: bold; cursor: pointer;">
+                SEARCH
+            </button>
+            <div id="wishlist-trigger" onclick="LookifyStore.openWishlistDrawer()" title="Open Wishlist">
+                <svg class="heart-icon" viewBox="0 0 24 24" width="30" height="30">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+                    </path>
+                </svg>
+                <span id="wishlist-count" class="wishlist-count-badge" style="color:#fff;">0</span>
+            </div>
+        </div>
+
+        <!-- Quick Search Suggestion Chips -->
+        <div id="search-suggestions-bar" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px;">
+            <button onclick="quickSearch('Black Shirt')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Black Shirt</button>
+            <button onclick="quickSearch('Oversized Hoodie')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Hoodie</button>
+            <button onclick="quickSearch('Men T-Shirt')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Men's T-Shirt</button>
+            <button onclick="quickSearch('Denim Jacket')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Jacket</button>
+            <button onclick="quickSearch('Jeans')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Jeans</button>
+            <button onclick="quickSearch('Saree')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Saree</button>
+            <button onclick="quickSearch('Kurti')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Kurti</button>
+            <button onclick="quickSearch('Women Dress')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Women Dress</button>
+            <button onclick="quickSearch('Sneakers')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Sneakers</button>
+            <button onclick="quickSearch('Watch')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Watch</button>
+            <button onclick="quickSearch('Handbag')" style="background:#111;color:#ccc;border:1px solid #2b2b2b;padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;">Handbag</button>
+        </div>
+
+        <!-- Search Filter & Sort Bar -->
+        <div id="search-filters-bar" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px;">
+            <select id="filterGender" onchange="searchProducts()" style="padding:9px 14px;border-radius:6px;background:#111;color:#fff;border:1px solid #333;font-size:12px;">
+                <option value="">All Genders</option>
+                <option value="men">Men</option>
+                <option value="women">Women</option>
+                <option value="unisex">Unisex</option>
+            </select>
+            <select id="filterColor" onchange="searchProducts()" style="padding:9px 14px;border-radius:6px;background:#111;color:#fff;border:1px solid #333;font-size:12px;">
+                <option value="">All Colors</option>
+                <option value="black">Black</option>
+                <option value="white">White</option>
+                <option value="blue">Blue</option>
+                <option value="grey">Grey</option>
+                <option value="maroon">Maroon</option>
+                <option value="cream">Cream</option>
+            </select>
+            <select id="filterSort" onchange="searchProducts()" style="padding:9px 14px;border-radius:6px;background:#111;color:#fff;border:1px solid #333;font-size:12px;">
+                <option value="relevance">Sort: Relevance</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="discount_desc">Highest Discount</option>
+            </select>
+        </div>
+
+        <div id="searchNotice" style="display:none;max-width:780px;margin:0 auto 24px;padding:14px 18px;background:#111;border:1px solid #E84A27;border-radius:8px;font-size:13px;color:#eee;text-align:center;"></div>
+        <div id="searchResults" class="products">
+            <!-- Results will appear here -->
+        </div>
+        <div id="searchLoading" style="text-align: center; display: none; color: #aaa;">Searching catalog...</div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">DESIGNED TO DISRUPT</h2>
+        <div class="products">
+            <a class="product" href="product.html?id=LKF-M-001" style="cursor:pointer;display:block;">
+                <img src="./hoodie.jpg" alt="Oversized Black Hoodie">
+                <h3 style="margin:14px 0 6px;">Oversized Black Hoodie</h3>
+                <span>₹2,499</span>
+            </a>
+            <a class="product" href="product.html?id=LKF-W-003" style="cursor:pointer;display:block;">
+                <img src="denim.jpg" alt="Street Denim Jacket">
+                <h3 style="margin:14px 0 6px;">Street Denim Jacket</h3>
+                <span>₹3,899</span>
+            </a>
+            <a class="product" href="product.html?id=LKF-M-002" style="cursor:pointer;display:block;">
+                <img src="./white-Tee.jpg" alt="Minimal White Tee">
+                <h3 style="margin:14px 0 6px;">Minimal White Tee</h3>
+                <span>₹999</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- NEW EXTENDED SECTIONS ABOUT LOOKIFY -->
+    <section class="parallax"
+        style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80');">
+        <div class="parallax-content">
+            <h2 style="font-size: 36px; letter-spacing: 3px;">AI FASHION REVOLUTION</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">WHY LOOKIFY?</h2>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">AI-Powered</span>
+                <h3>Fashion Discovery</h3>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Visual Search</span>
+                <h3>Find Similar Styles</h3>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Virtual Try-On</span>
+                <h3>Preview Your Look</h3>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">AI Stylist</span>
+                <h3>Styling Assistance</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section split">
+        <div>
+            <h2>Our Mission</h2>
+            <p>
+                Lookify brings together visual product search, AI-assisted outfit recommendations,
+                virtual try-on, and personalized styling guidance to make exploring fashion simpler and more expressive.
+            </p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=800&q=80"
+            class="float">
+    </section>
+
+    <section class="runway-container">
+        <div class="runway-overlay">
+            <h2 class="runway-title">STREET • STYLE</h2>
+        </div>
+        <div class="runway-track">
+            <!-- SET A (8 Mixed: 4 Men, 4 Women) -->
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <!-- SET B (Duplicate) -->
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <!-- SET C (Duplicate) -->
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <!-- SET D (Duplicate) -->
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="runway-item"><img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80">
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">CUSTOMER LOVE</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <div class="testimonial-avatar"></div>
+                <p>"Lookify transformed my wardrobe. The AI recommendations are spot-on!"</p>
+                <h4>- Priya S.</h4>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-avatar"></div>
+                <p>"Never thought AI could understand fashion better than my stylist!"</p>
+                <h4>- Arjun K.</h4>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-avatar"></div>
+                <p>"Perfect fit every time. Lookify is my new personal shopper."</p>
+                <h4>- Neha R.</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="section split">
+        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80"
+            class="float">
+        <div>
+            <h2>Our Vision</h2>
+            <p>
+                A future where fashion understands you — before you ask.
+                Smart styling. Minimal design. Maximum confidence.
+            </p>
+        </div>
+    </section>
+
+    <section class="parallax"
+        style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80'); height: 60vh;">
+        <div class="parallax-content">
+            <h2 style="font-size: 32px; letter-spacing: 2px;">JOIN THE FASHION REVOLUTION</h2>
+        </div>
+    </section>
+
+    <footer>
+        <h3>LOOKIFY</h3>
+        <p>© 2026 Lookify · AI Fashion Studio</p>
+        <p class="lkf-dev-credit">Developed by <a href="https://dhirajjadhavportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="lkf-dev-link">Dhiraj Jadhav</a></p>
+    </footer>
+
+    <script src="/js/lookify-config.js"></script>
+    <script src="js/lookify-store.js"></script>
+    <script src="/js/lookify-pwa.js"></script>
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = "fadeUp 1s ease forwards";
+                }
+            });
+        });
+
+        // Observe all sections including new ones
+        document.querySelectorAll('.section, .stats, .testimonial').forEach(sec => observer.observe(sec));
+
+        // Auto-scrolling carousel effect for testimonials (visual only)
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial');
+
+        setInterval(() => {
+            if (!slides.length) return;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+        }, 4000);
+
+        // Legacy wrapper aliases -> LookifyStore
+        function toggleWishlistDrawer() { LookifyStore.openWishlistDrawer(); }
+        function toggleWishlistItem(product) { return LookifyStore.toggleWishlist(product); }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // --- HERO SLIDER LOGIC ---
+        let heroCurrentSlide = 0;
+        const heroSlides = document.querySelectorAll('.slide');
+        const heroDots = document.querySelectorAll('.dot');
+        let heroSlideInterval;
+
+        function showHeroSlide(index) {
+            heroSlides.forEach(s => s.classList.remove('active'));
+            heroDots.forEach(d => d.classList.remove('active'));
+
+            if (index >= heroSlides.length) heroCurrentSlide = 0;
+            else if (index < 0) heroCurrentSlide = heroSlides.length - 1;
+            else heroCurrentSlide = index;
+
+            heroSlides[heroCurrentSlide].classList.add('active');
+            heroDots[heroCurrentSlide].classList.add('active');
+        }
+
+        function nextHeroSlide() {
+            showHeroSlide(heroCurrentSlide + 1);
+            resetHeroInterval();
+        }
+
+        function prevHeroSlide() {
+            showHeroSlide(heroCurrentSlide - 1);
+            resetHeroInterval();
+        }
+
+        function goToHeroSlide(index) {
+            showHeroSlide(index);
+            resetHeroInterval();
+        }
+
+        function resetHeroInterval() {
+            clearInterval(heroSlideInterval);
+            heroSlideInterval = setInterval(nextHeroSlide, 8000);
+        }
+
+        if (heroSlides.length > 0) {
+            heroSlideInterval = setInterval(nextHeroSlide, 8000);
+        }
+
+        const heroSliderEl = document.querySelector('.hero-slider');
+        if (heroSliderEl) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            heroSliderEl.addEventListener('touchstart', (e) => {
+                if (!e.touches || !e.touches.length) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+            heroSliderEl.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) nextHeroSlide();
+                    else prevHeroSlide();
+                }
+            }, { passive: true });
+        }
+
+        // --- INTELLIGENT SEARCH FUNCTIONALITY ---
+        let latestSearchProducts = [];
+
+        function quickSearch(term) {
+            document.getElementById('searchInput').value = term;
+            searchProducts();
+        }
+
+        async function searchProducts() {
+            const query = document.getElementById('searchInput').value.trim();
+            const gender = document.getElementById('filterGender').value;
+            const color = document.getElementById('filterColor').value;
+            const sort = document.getElementById('filterSort').value;
+            const resultsDiv = document.getElementById('searchResults');
+            const loadingDiv = document.getElementById('searchLoading');
+            const noticeDiv = document.getElementById('searchNotice');
+
+            if (!query && !gender && !color) {
+                resultsDiv.innerHTML = '';
+                noticeDiv.style.display = 'none';
+                return;
+            }
+
+            resultsDiv.innerHTML = '';
+            noticeDiv.style.display = 'none';
+            loadingDiv.textContent = 'Searching catalog...';
+            loadingDiv.style.color = '#aaa';
+            loadingDiv.style.display = 'block';
+
+            try {
+                const params = new URLSearchParams();
+                if (query) params.append('q', query);
+                if (gender) params.append('gender', gender);
+                if (color) params.append('color', color);
+                if (sort) params.append('sort', sort);
+
+                const response = await fetch(`/api/search?${params.toString()}`);
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (_) {
+                    data = null;
+                }
+
+                loadingDiv.style.display = 'none';
+
+                if (response.status === 503 || (data && data.status === 'catalog_unavailable')) {
+                    noticeDiv.textContent = (data && data.error) || 'The Lookify product catalog is currently unavailable.';
+                    noticeDiv.style.display = 'block';
+                    return;
+                }
+
+                if (!response.ok || !data) {
+                    noticeDiv.textContent = (data && data.error) || `Search failed with server error (HTTP ${response.status}).`;
+                    noticeDiv.style.display = 'block';
+                    return;
+                }
+
+                const exactItems = Array.isArray(data.results) ? data.results : [];
+                const altItems = Array.isArray(data.alternatives) ? data.alternatives : [];
+                const displayItems = exactItems.length > 0 ? exactItems : altItems;
+                const isAlternativeMode = exactItems.length === 0 && altItems.length > 0;
+                latestSearchProducts = displayItems;
+                LookifyStore.registerProducts(displayItems);
+
+                if (data.notice) {
+                    noticeDiv.textContent = data.notice;
+                    noticeDiv.style.display = 'block';
+                }
+
+                if (displayItems.length === 0) {
+                    resultsDiv.innerHTML = `
+                        <div style="grid-column:1/-1;text-align:center;padding:30px;color:#999;">
+                            <p style="margin-bottom:14px;">No matching styles found for "${LookifyStore.escapeHtml(query || 'selected filters')}".</p>
+                            <button onclick="quickSearch('Hoodie')" style="padding:10px 20px;border-radius:20px;border:1px solid #444;background:#111;color:#fff;cursor:pointer;">Browse Featured Styles</button>
+                        </div>`;
+                    return;
+                }
+
+                displayItems.forEach((product, index) => {
+                    const imgUrl = LookifyStore.normalizeImage(product.image);
+                    const detailUrl = LookifyStore.productUrl(product.id);
+                    const sizes = (product.sizes && product.sizes.length) ? product.sizes : ['S', 'M', 'L', 'XL'];
+                    const defSize = product.default_size || sizes[0];
+                    const sizeOptions = sizes.map(sz => `<option value="${LookifyStore.escapeHtml(sz)}" ${sz === defSize ? 'selected' : ''}>${LookifyStore.escapeHtml(sz)}</option>`).join('');
+
+                    const isWishlisted = LookifyStore.isWishlisted(product.id);
+                    const heartClass = isWishlisted ? 'heart-icon active' : 'heart-icon';
+                    const hasDisc = product.original_price && product.original_price > product.price && product.discount_percent > 0;
+
+                    const card = document.createElement('div');
+                    card.className = 'product';
+                    card.style.position = 'relative';
+
+                    card.innerHTML = `
+                        ${isAlternativeMode ? '<div style="position:absolute;top:14px;left:14px;z-index:2;background:#E84A27;color:#fff;font-size:10px;font-weight:800;padding:4px 9px;border-radius:4px;letter-spacing:0.8px;text-transform:uppercase;">Alternative</div>' : ''}
+                        <div class="product-wishlist-btn" data-wishlist-id="${LookifyStore.escapeHtml(product.id)}" onclick="event.stopPropagation(); handleSearchWishlist(${index})" title="Save to Wishlist">
+                            <svg class="${heartClass}" viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                            </svg>
+                        </div>
+                        <a href="${detailUrl}" style="display:block;">
+                            <img src="${LookifyStore.escapeHtml(imgUrl)}" alt="${LookifyStore.escapeHtml(product.name)}" loading="lazy" onerror="this.src='./hoodie.jpg'" style="width: 100%; height: 300px; object-fit: cover; cursor:pointer;">
+                            <h3 style="font-size: 15px; margin: 12px 0 4px;">${LookifyStore.escapeHtml(product.name || product.productDisplayName)}</h3>
+                        </a>
+                        <p style="color: #888; font-size: 12px;">${LookifyStore.escapeHtml(product.gender)} · ${LookifyStore.escapeHtml(product.articleType || product.subCategory)}</p>
+                        <div style="margin-top:8px;display:flex;justify-content:center;align-items:baseline;gap:8px;">
+                            <span style="font-weight: 800; font-size: 15px;">${LookifyStore.formatPrice(product.price)}</span>
+                            ${hasDisc ? `<span style="color:#666;font-size:12px;text-decoration:line-through;">${LookifyStore.formatPrice(product.original_price)}</span>` : ''}
+                            ${hasDisc ? `<span style="color:#ff6b4a;font-size:11px;font-weight:700;">${product.discount_percent}% OFF</span>` : ''}
+                        </div>
+                        <div style="margin-top: 14px; display: flex; gap: 8px; justify-content: center;">
+                            <select id="size-${index}" style="padding: 9px; border-radius: 5px; background: #222; color: white; border: 1px solid #444; font-size:12px;">
+                                ${sizeOptions}
+                            </select>
+                            <button onclick="addToCart(${index})"
+                                style="padding: 9px 16px; border-radius: 5px; border: none; background: #fff; color: #000; font-weight: 800; font-size:11px; letter-spacing:1px; cursor: pointer;">
+                                ADD TO CART
+                            </button>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Search failed:", error);
+                loadingDiv.style.display = 'none';
+                noticeDiv.textContent = "Unable to reach the Lookify search server. Please check your connection and try again.";
+                noticeDiv.style.display = 'block';
+            }
+        }
+
+        function handleSearchWishlist(index) {
+            const product = latestSearchProducts[index];
+            if (product) LookifyStore.toggleWishlist(product);
+        }
+
+        function addToCart(index) {
+            const product = latestSearchProducts[index];
+            if (!product) return;
+            const sizeEl = document.getElementById(`size-${index}`);
+            const size = sizeEl ? sizeEl.value : (product.default_size || 'M');
+            LookifyStore.addToCart(product, size, 1);
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+    </script>
+</body>
+
+</html>
